@@ -1,0 +1,32 @@
+.day {
+  text-align: center;
+  padding: 10px;
+  background-color: white;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  max-width: 350px;
+  width: 350px;
+  height: 35px;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.day-container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+.content-meal-table {
+  width: 100%;
+  border-radius: 5px;
+}
+
+.row-day-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.meal-autocomplete {
+  margin-top: 15px;
+}

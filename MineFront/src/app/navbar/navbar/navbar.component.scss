@@ -1,0 +1,25 @@
+@import "src/styles/variables.scss";
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background-color: $primary-blue;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  padding: 10px 0;
+  border-top: 2px solid $primary-white;
+  z-index: 10000;
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: $primary-white;
+}
+
+.bottom-nav mat-icon {
+  margin-bottom: 4px;
+}

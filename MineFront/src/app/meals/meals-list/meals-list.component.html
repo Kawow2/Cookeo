@@ -1,0 +1,10 @@
+<div class="main-container">
+  <ag-grid-angular
+    class="ag-theme-quartz mealListTable"
+    [rowData]="mealsList | async"
+    [gridOptions]="gridOptions"
+    [overlayLoadingTemplate]="loadingTemplate"
+    [overlayNoRowsTemplate]="noRowsTemplate"
+    [loading]="isTableLoading"
+  />
+</div>

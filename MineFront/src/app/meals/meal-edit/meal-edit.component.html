@@ -1,0 +1,135 @@
+<div class="page-title-container">
+  <h1 class="page-title">
+    {{ isCreation ? "Création" : "Edition" }} d'un repas
+  </h1>
+</div>
+<div class="main-container">
+  <div class="form-container">
+    <h1 class="header">Donnée du repas</h1>
+    <form [formGroup]="mealForm" class="meal-form">
+      <div class="form-row">
+        <label>Nom</label>
+        <mat-form-field appearance="outline">
+          <input matInput formControlName="name" required />
+          <mat-error *ngIf="mealForm.get('name')?.hasError('required')"
+            >Le nom est requis</mat-error
+          >
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <label>Description courte</label>
+        <mat-form-field appearance="outline">
+          <textarea
+            matInput
+            formControlName="shortDescription"
+            required
+            rows="2"
+          ></textarea>
+          <mat-error
+            *ngIf="mealForm.get('shortDescription')?.hasError('required')"
+            >La description courte est requise</mat-error
+          >
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <label>Description longue</label>
+        <mat-form-field appearance="outline">
+          <textarea
+            matInput
+            formControlName="longDescription"
+            rows="4"
+          ></textarea>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <label>URL de l'image</label>
+        <mat-form-field appearance="outline">
+          <input matInput formControlName="imageUrl" />
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <label>Note</label>
+        <mat-form-field appearance="outline">
+          <input
+            matInput
+            type="number"
+            formControlName="rating"
+            min="0"
+            max="10"
+            required
+          />
+          <mat-error *ngIf="mealForm.get('rating')?.hasError('required')"
+            >La note est requise</mat-error
+          >
+          <mat-error
+            *ngIf="
+              mealForm.get('rating')?.hasError('min') ||
+              mealForm.get('rating')?.hasError('max')
+            "
+            >La note doit être entre 0 et 5</mat-error
+          >
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <label>Temps de préparation (minutes)</label>
+        <mat-form-field appearance="outline">
+          <input
+            matInput
+            type="number"
+            formControlName="preparationTime"
+            min="0"
+            required
+          />
+          <mat-error
+            *ngIf="mealForm.get('preparationTime')?.hasError('required')"
+            >Le temps de préparation est requis</mat-error
+          >
+          <mat-error *ngIf="mealForm.get('preparationTime')?.hasError('min')"
+            >Le temps de préparation doit être positif</mat-error
+          >
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+  <div class="right-container">
+    <div class="photo-container">
+      <h1 class="header">Photo du repas</h1>
+      <div class="meal-image-container">
+        <img
+          id="mealImage"
+          class="meal-image"
+          [src]="getImageUrl()"
+          (error)="getErrorUrl($event)"
+          alt="Image du repas"
+        />
+      </div>
+    </div>
+    <div class="steps-container">
+      <h1 class="header">Etapes de préparations</h1>
+
+      <app-preparation-steps-list-edit
+        [(preparationSteps)]="steps"
+        (preparationStepsChange)="onStepsChange($event)"
+        (mealId)="(mealId)"
+      ></app-preparation-steps-list-edit>
+    </div>
+    <div class="button-container">
+      <button mat-button type="button" class="back-button" (click)="cancel()">
+        Annuler
+      </button>
+      <button
+        mat-button
+        class="validate-button"
+        [disabled]="mealForm.invalid"
+        (click)="onSubmit()"
+      >
+        Enregistrer
+      </button>
+    </div>
+  </div>
+</div>

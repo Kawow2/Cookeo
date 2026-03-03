@@ -1,0 +1,6 @@
+<button mat-icon-button [routerLink]="['/app/meals/editMeal', params.data.id]">
+  <mat-icon class="icon-brown">edit</mat-icon>
+</button>
+<button mat-icon-button (click)="onDeleteClick()">
+  <mat-icon class="icon-warning">delete</mat-icon>
+</button>

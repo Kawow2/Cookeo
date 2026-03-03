@@ -1,0 +1,22 @@
+trigger: none
+
+pool:
+  name: default
+
+variables:
+  buildConfiguration: 'production' # Configuration Angular (production, development, etc.)
+  nodeVersion: '20.18' # Version de Node.js à utiliser
+
+steps:
+# Étape 1 : Installer Node.js
+- task: UseNode@1
+  inputs:
+    version: '$(nodeVersion)'
+
+# Étape 2 : Installer les dépendances Angular avec npm
+- script: |
+    cd Minefront
+    npm install -g @angular/cli
+    npm install
+    ng build
+  displayName: 'Installer les dépendances Angular et build'

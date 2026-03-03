@@ -1,0 +1,31 @@
+<div class="main-container">
+  <div class="header">@if (this.isNight) { Soir } @else { Midi }</div>
+  <div class="content-component">
+    <div class="meal-name">{{ meal.name }}</div>
+
+    <div class="meal-info-container">
+      <div class="image-container">
+        <img
+          [src]="meal.imageUrl"
+          alt="Image de la recette"
+          class="meal-image"
+          (error)="getErrorUrl($event)"
+          alt="Image du repas"
+        />
+        />
+      </div>
+      <div class="info-container">
+        <div class="info-item">
+          <mat-icon class="icon-display">star</mat-icon>{{ meal.rating }} / 10
+        </div>
+        <div class="info-item">
+          <mat-icon class="icon-display">hourglass_empty</mat-icon
+          >{{ meal.preparationTime }} min
+        </div>
+        <div class="info-item">
+          <mat-icon class="icon-display">kitchen</mat-icon> 25 étapes
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

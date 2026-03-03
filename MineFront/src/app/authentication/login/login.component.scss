@@ -1,0 +1,56 @@
+@import "src/styles/variables.scss";
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: linear-gradient(180deg, #ccd5ae, #fefae0);
+}
+
+.form-container {
+  flex: 0 0 60%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 15%;
+}
+
+.form-control {
+  width: 75%;
+  margin-bottom: 35px;
+  align-self: center;
+}
+
+.image-container {
+  flex: 0 0 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-icon {
+  width: 80%;
+}
+
+.input-text {
+  border-radius: 5px;
+  border: 1px solid #ced4da;
+  padding: 10px;
+}
+
+button {
+  padding: 10px 15px; /* Taille des boutons */
+  background-color: $primary-green; /* Couleur de fond (bleu par exemple) */
+  color: white; /* Couleur du texte */
+  border: none; /* Supprime la bordure */
+  border-radius: 4px; /* Arrondit les coins des boutons */
+  cursor: pointer; /* Curseur pointeur au survol */
+}
+
+button:hover {
+  background-color: $primary-brown; /* Change la couleur au survol */
+  color: black;
+}

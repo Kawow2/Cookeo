@@ -1,0 +1,14 @@
+@import "src/styles/variables.scss";
+
+.main-container {
+  display: flex;
+  justify-content: center; /* Centre horizontalement */
+  padding: 20px; /* Ajoute de l'espace autour */
+  height: auto; /* Laisse la hauteur s'ajuster selon le contenu */
+}
+
+.mealListTable {
+  width: 100%;
+  max-width: 1200px; /* Limite la largeur maximale du tableau */
+  margin: 0 auto; /* Centre le tableau horizontalement */
+}

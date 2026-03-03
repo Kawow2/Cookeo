@@ -1,0 +1,26 @@
+<div class="main-container">
+  <div class="image-container">
+    <img src="assets/login/login-icon.svg" class="image-icon" alt="login" />
+  </div>
+
+  <form class="form-container" (ngSubmit)="onSubmit()" [formGroup]="loginForm">
+    <input
+      id="email"
+      type="email"
+      formControlName="mail"
+      required
+      placeholder="Email"
+      class="form-control input-text"
+    />
+    <input
+      type="email"
+      required
+      placeholder="Mot de passe"
+      formControlName="password"
+      class="form-control input-text"
+    />
+    <button type="submit" class="form-control" [disabled]="!loginForm.valid">
+      Se connecter
+    </button>
+  </form>
+</div>

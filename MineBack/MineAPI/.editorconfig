@@ -1,0 +1,13 @@
+﻿[*.cs]
+
+# CS8618: Un champ non-nullable doit contenir une valeur non-null lors de la fermeture du constructeur. Envisagez de déclarer le champ comme nullable.
+dotnet_diagnostic.CS8618.severity = none
+
+# CS8603: Existence possible d'un retour de référence null.
+dotnet_diagnostic.CS8603.severity = none
+
+# IDE0008: Utiliser un type explicite
+csharp_style_var_elsewhere = true
+
+# IDE0008: Utiliser un type explicite
+dotnet_diagnostic.IDE0008.severity = none

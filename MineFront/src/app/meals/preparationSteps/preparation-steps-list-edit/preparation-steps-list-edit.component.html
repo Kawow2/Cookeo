@@ -1,0 +1,37 @@
+<div class="container">
+  <form [formGroup]="stepForm">
+    <div
+      cdkDropList
+      class="preparation-list"
+      (cdkDropListDropped)="drop($event)"
+    >
+      <div
+        class="preparation-step"
+        *ngFor="let control of stepsFormArray.controls; let i = index"
+        cdkDrag
+      >
+        <span class="stepNumber">{{ i + 1 }}</span>
+        <input
+          [formControl]="getDescriptionControl(control)"
+          [placeholder]="'Étape ' + (i + 1)"
+          class="rounded-input"
+        />
+        <button
+          mat-icon-button
+          (click)="addStep()"
+          *ngIf="stepsFormArray.length - 1 == i"
+        >
+          <mat-icon mat-icon-button class="icon-green">add</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          (click)="removeStep(i)"
+          *ngIf="stepsFormArray.length !== 1"
+        >
+          <mat-icon mat-icon-button class="icon-warning">delete</mat-icon>
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

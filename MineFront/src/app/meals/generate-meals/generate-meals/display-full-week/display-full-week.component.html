@@ -1,0 +1,36 @@
+<div class="week-header-container">
+  <button class="nav-button" (click)="getLastWeek()">
+    <i class="material-icons">arrow_back_ios</i>
+  </button>
+  <span class="week-span">
+    Semaine du {{ week[0] | calendarDay }} au {{ week[6] | calendarDay }}
+  </span>
+  <button class="nav-button" (click)="getNextWeek()">
+    <i class="material-icons">arrow_forward_ios</i>
+  </button>
+</div>
+<table class="table-header-meal">
+  <tr class="table-row-meal">
+    <th></th>
+    <th></th>
+    <th>Midi</th>
+    <th>Soir</th>
+  </tr>
+</table>
+<div class="week-column" *ngFor="let day of week">
+  <app-display-day
+    [day]="day"
+    [meals]="meals"
+    *ngIf="getRightMealInDay(day) | async as mealsInDay"
+    [mealsInDay$]="getRightMealInDay(day)"
+    (mealUpdate)="onMealUpdate($event)"
+    (areMealLockedUpdate)="onUpdateMealLock($event)"
+  ></app-display-day>
+</div>
+<div class="button-row">
+  <button (click)="back()" class="back-button">Retour</button>
+  <button (click)="generateWeek()" class="button-row-items">
+    Générer semaine
+  </button>
+  <button (click)="saveWeekMeal()" class="button-row-items">Sauvegarder</button>
+</div>

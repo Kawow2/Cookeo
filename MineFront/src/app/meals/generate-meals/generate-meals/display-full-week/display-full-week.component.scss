@@ -1,0 +1,89 @@
+@import "src/styles/variables.scss";
+
+.week-header-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.week-column {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 120px;
+  max-width: 66%;
+  margin: 0 5px;
+}
+
+.headers {
+  font-weight: bold;
+}
+
+.day-header,
+.meal-header {
+  padding: 10px;
+  text-align: center;
+}
+
+.meal-cell {
+  flex: 1;
+  border: 1px solid #ddd;
+  padding: 10px;
+  min-height: 50px;
+}
+
+app-display-day {
+  margin-bottom: 10px;
+}
+
+.table-row-meal {
+  display: flex;
+  justify-content: space-around;
+}
+
+.table-header-meal {
+  width: 60%;
+}
+.nav-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: $primary-brown;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 10px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background-color: $primary-white;
+    z-index: -1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease;
+  }
+
+  &:hover {
+    color: $primary-white;
+    background-color: $primary-brown;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.week-span {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 20px;
+  color: $primary-brown;
+}

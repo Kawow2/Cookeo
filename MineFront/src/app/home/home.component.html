@@ -1,0 +1,12 @@
+<div class="main-container">
+  <div class="title-container">MENU DE CETTE SEMAINE</div>
+  <div class="meals-container">
+    @for (mealInDay of this.mealsWeek | async; track $index) {
+    <div class="day-name">
+      {{ mealInDay.day | date : "EEEE" }}
+    </div>
+    <app-meal-summary [meal]="mealInDay.mealNoon"></app-meal-summary>
+    <app-meal-summary [meal]="mealInDay.mealEvening"></app-meal-summary>
+    }
+  </div>
+</div>

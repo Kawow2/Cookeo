@@ -1,0 +1,106 @@
+/* You can add global styles to this file, and also import other style files */
+
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Core Data Grid CSS */
+@import "ag-grid-community/styles/ag-grid.css";
+/* Quartz Theme Specific CSS */
+@import "ag-grid-community/styles/ag-theme-quartz.css";
+@import "variables.scss";
+.page-title {
+  text-align: center; /* Centre le texte */
+  font-weight: bolder; /* Met le texte en gras */
+  font-size: 3rem; /* Ajuste la taille du texte */
+  margin-bottom: 0.5rem; /* Ajuste l'espacement sous le titre */
+  color: $primary-brown;
+  width: 100%;
+}
+
+.page-title-container {
+  background-color: $primary-white;
+  border-bottom: solid;
+  border-color: $primary-brown;
+}
+
+hr {
+  border: none; /* Supprime les bordures par défaut */
+  height: 2px; /* Épaisseur de la ligne */
+  background-color: $primary-brown; /* Couleur de la ligne */
+  width: 80%; /* Largeur de la ligne */
+  margin: 0 auto; /* Centre la ligne */
+  margin-bottom: 2rem; /* Espace sous la ligne */
+}
+
+.icon-brown {
+  color: $primary-brown;
+}
+
+.icon-warning {
+  color: $warning;
+}
+
+.icon-sucess {
+  color: $primary-green;
+}
+
+.success-snackbar {
+  background-color: $sucess-notification; /* vert */
+  color: #fff;
+}
+
+.warning-snackbar {
+  background-color: $warning-notification; /* vert */
+  color: #fff;
+}
+
+.error-snackbar {
+  background-color: $error-notification; /* vert */
+  color: #fff;
+}
+
+.back-button {
+  background-color: $primary-green;
+  color: $primary-white;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.button-row {
+  display: flex;
+  justify-content: flex-end; /* Aligne les éléments à droite */
+  gap: 10px; /* Espace entre les boutons (facultatif) */
+  padding: 10px; /* Ajoute un peu de padding autour de la ligne de boutons */
+}
+
+.button-row-items {
+  padding: 10px 15px; /* Taille des boutons */
+  background-color: $primary-brown; /* Couleur de fond (bleu par exemple) */
+  color: white; /* Couleur du texte */
+  border: none; /* Supprime la bordure */
+  border-radius: 4px; /* Arrondit les coins des boutons */
+  cursor: pointer; /* Curseur pointeur au survol */
+}
+
+.button-row-items:hover {
+  background-color: $primary-green; /* Change la couleur au survol */
+  color: black;
+}
+
+html {
+  background-color: $primary-black;
+  color: $primary-white;
+}

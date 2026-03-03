@@ -1,0 +1,33 @@
+<div class="row-day-container">
+  <div class="day" [ngStyle]="{ color: day | dayColor }">
+    {{ day | calendarDay }}
+  </div>
+
+  <app-display-meal-day
+    [meals]="meals"
+    [mealInDay$]="getRightMealTime('noon')"
+    (mealInDayChange)="onMealChange($event)"
+    time="noon"
+    [isLocked]="areMealsLocked$ | async"
+  ></app-display-meal-day>
+
+  <app-display-meal-day
+    [meals]="meals"
+    [mealInDay$]="getRightMealTime('evening')"
+    (mealInDayChange)="onMealChange($event)"
+    time="evening"
+    [isLocked]="areMealsLocked$ | async"
+  ></app-display-meal-day>
+
+  <button mat-icon-button (click)="lockMeals()">
+    <mat-icon class="icon-warning" *ngIf="!(areMealsLocked$ | async)"
+      >lock_outline</mat-icon
+    >
+    <mat-icon
+      (click)="lockMeals()"
+      class="icon-sucess"
+      *ngIf="areMealsLocked$ | async"
+      >lock_open</mat-icon
+    >
+  </button>
+</div>
